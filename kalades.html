@@ -69,6 +69,7 @@ canvas#game{position:fixed;inset:0;width:100%;height:100%;display:block;touch-ac
 <section class="sheet" id="win" hidden><h2 id="wt"></h2><div id="stars"></div><p id="wi"></p><p id="wp"></p><div id="cards"></div><button class="go" id="nextl" hidden>Kitas lygis</button><button class="alt" id="whome">Į pradžią</button></section>
 <section class="sheet" id="over" hidden><h2 id="ot"></h2><div id="big"></div><p id="oi"></p><button class="go" id="more" hidden>Dar 8 kaladėlės už 1 bombą</button><button class="go" id="again">Bandyti dar kartą</button><button class="alt" id="ohome">Į pradžią</button></section>
 <section class="sheet" id="help" hidden><h2>Kaip žaisti</h2><div id="hl" style="display:contents"></div><button class="go" id="helpx">Supratau</button></section>
+<script src="./lentyna.js"></script>
 <script type="module">
 const THREE_URL='./three.module.min.js';
 try{
@@ -333,5 +334,7 @@ const SPR={};quality();{const cv=document.createElement('canvas');cv.width=cv.he
 demo();$('play').disabled=false;show('menu');
 if(new URLSearchParams(location.search).has('test'))window.K={get S(){return S},get G(){return G},P,step,shards,draw,hud,begin,drop,rot,mv,smash,use,layout,resolve,Core,get UN(){return UN},get LX(){return LX},get LY(){return LY}};
 requestAnimationFrame(frameL);
+
+{const L_=window.LENTA;if(L_){const _w=L_.wear('kalades');if(_w)frame.traverse(o=>{if(o.isMesh&&o.material.map&&o.material.clearcoat){const m=o.material;if(_w==='sniegas'){m.color.set('#a8d8ff');m.emissive.set('#8ac0f0');m.emissiveIntensity=.55;m.map=null}else{m.map=null;m.color.set('#ffc02a');m.metalness=.35;m.roughness=.25;m.emissive.set('#a86800');m.emissiveIntensity=.55}m.needsUpdate=true}});L_.attach({audio,tone,P,resume,st:()=>S.st,score:()=>G?G.score:0,start:()=>{P.b={hammer:1,bomb:1,swap:1};P.fall='auto';begin(0)},freeze:()=>{S.st='pause';gp=null;$('hud').hidden=true}});}}
 }catch(e){console.error(e);const b=document.getElementById('play');b.textContent='Nepavyko paleisti';const r=document.getElementById('rec');r.hidden=false;r.textContent='Šiame įrenginyje neveikia 3D grafika arba nutrūko ryšys. Perkrauk puslapį.'}
 </script><script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))</script></body></html>

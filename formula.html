@@ -89,6 +89,7 @@ button,select,input{font:inherit;color:inherit}button{cursor:pointer;touch-actio
   <button class="go" id="optx">Gerai</button></section>
 <section class="sheet" id="paused" hidden><h2>Pauzė</h2><button class="go" id="resume">Tęsti</button><button class="alt" id="rules2">Kaip žaisti</button><button class="alt" id="opt2">Nustatymai</button><button class="alt" id="quit">Baigti ir grįžti į pradžią</button></section>
 <section class="sheet" id="over" hidden><h2 id="ot"></h2><div id="big"></div><dl id="res"></dl><p id="orec"></p><div class="row"><button class="go" id="again">Dar kartą</button><button class="alt" id="home">Pradžia</button></div></section>
+<script src="./lentyna.js"></script>
 <script type="module">
 const THREE_URL='./three.module.min.js';
 try{
@@ -448,5 +449,7 @@ await Promise.race([document.fonts?.load('800 60px "Saira Condensed"'),new Promi
 dress();quality();reset('menu');$('start').disabled=false;$('start').textContent='Startas';show('menu');
 if(new URLSearchParams(location.search).has('test'))window.FR={get S(){return S},P,STAGES,step,draw,hud,start,move,nitro,rivals,barriers,renderer,reset};
 requestAnimationFrame(frame);
+
+{const L_=window.LENTA;if(L_){const _w=L_.wear('formula');if(_w){LIV[P.car]=_w==='auksas'?{n:'Aukso',a:'#ffc21c',c:'#fff6d8'}:{n:'Neono',a:'#6a18e0',c:'#28f0e0'};dress();const m=hero.paint.material;if(_w==='auksas'){m.metalness=.45;m.roughness=.2;m.emissive=C('#8a5400');m.emissiveIntensity=.4}else{m.emissive=C('#5a10d0');m.emissiveIntensity=.35}m.needsUpdate=true}L_.attach({audio,tone,P,resume,st:()=>S.st,score:()=>S.score||0,start:()=>{P.mode='A';P.diff=1;start()},freeze:()=>{S.st='pause';engine();$('hud').hidden=true}});}}
 }catch(e){console.error(e);const b=document.getElementById('start');b.textContent='Nepavyko paleisti';document.getElementById('rec').textContent='Šiame įrenginyje neveikia 3D grafika arba nutrūko ryšys. Perkrauk puslapį.'}
 </script><script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))</script></body></html>

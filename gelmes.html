@@ -64,6 +64,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:
 <section class="sheet" id="paused" hidden><h2>Pauzė</h2><button class="go" id="resume">Tęsti</button><button class="alt" id="rules2">Kaip žaisti</button><button class="alt" id="opt2">Nustatymai</button><button class="alt" id="quit">Grįžti į pradžią</button></section>
 <section class="sheet" id="win" hidden><h2 id="wt"></h2><div id="stars"></div><p id="winfo"></p><p id="wpick"></p><div id="cards"></div><button class="go" id="next" hidden></button></section>
 <section class="sheet" id="over" hidden><h2>Lobis liko gelmėje</h2><div id="big"></div><p id="orec"></p><button class="go" id="again"></button><button class="alt" id="home">Pradžia</button></section>
+<script src="./lentyna.js"></script>
 <script type="module">
 const THREE_URL='./three.module.min.js';
 try{
@@ -384,5 +385,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();AC
 quality();reset(P.run.l,true);step(.016);$('start').disabled=false;show('menu');place(0,true);
 if(new URLSearchParams(location.search).has('test'))window.G={get S(){return S},get L(){return L},P,K,step,draw,hud,begin,dash,tents,octo,reset,R,UP,win,place};
 requestAnimationFrame(frame);
+
+{const L_=window.LENTA;if(L_){const _w=L_.wear('gelmes');if(_w){Object.assign(SUITS[P.suit],_w==='ledas'?{h:'#d8f4ff',s:'#5ab8e8'}:{h:'#2fd07a',s:'#7a1f3c'});dress()}L_.attach({audio,tone,P,resume,st:()=>S.st,score:()=>P.run.score||0,start:()=>{P.run={l:3,up:{},lives:3,score:0};begin()},freeze:()=>{S.st='pause';joyOff();$('hud').hidden=true;$('warn').hidden=true}});}}
 }catch(e){console.error(e);const b=document.getElementById('start');b.textContent='Nepavyko paleisti';document.getElementById('rec').textContent='Šiame įrenginyje neveikia 3D grafika arba nutrūko ryšys. Perkrauk puslapį.'}
 </script><script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))</script></body></html>
